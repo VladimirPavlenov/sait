@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Редактор</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body class="h-screen flex overflow-hidden">
+
+    <!-- EDITOR -->
+
+    <div class="flex-1 flex flex-col bg-slate-950 overflow-hidden">
+
+        <!-- TOP -->
+
+        <div class="h-16 border-b border-slate-800 glass flex items-center justify-between px-6">
+
+            <div class="flex items-center gap-4">
+
+                <button
+                    id="back-btn"
+                    class="toolbar-btn"
+                >
+                    ← Назад
+                </button>
+
+                <h1
+                    id="document-title"
+                    class="text-2xl font-bold"
+                >
+                    Документ
+                </h1>
+
+            </div>
+
+            <div
+                id="typing-indicator"
+                class="text-blue-400 text-sm"
+            ></div>
+
+        </div>
+
+        <!-- TOOLBAR -->
+
+        <div class="border-b border-slate-800 glass p-4 flex flex-wrap gap-3">
+
+            <button id="bold-btn" class="toolbar-btn">
+                <b>B</b>
+            </button>
+
+            <button id="italic-btn" class="toolbar-btn italic">
+                I
+            </button>
+
+            <button id="underline-btn" class="toolbar-btn underline">
+                U
+            </button>
+
+            <button id="h1-btn" class="toolbar-btn">
+                H1
+            </button>
+
+            <button id="h2-btn" class="toolbar-btn">
+                H2
+            </button>
+
+            <button id="bullet-btn" class="toolbar-btn">
+                • List
+            </button>
+
+            <select
+                id="font-size"
+                class="bg-slate-800 rounded-xl px-4"
+            >
+                <option value="3">16px</option>
+                <option value="4">18px</option>
+                <option value="5">24px</option>
+                <option value="6">32px</option>
+            </select>
+
+        </div>
+
+        <!-- USERS -->
+
+        <div class="px-6 pt-4">
+
+            <div
+                id="document-users"
+                class="flex flex-wrap gap-2"
+            ></div>
+
+        </div>
+
+        <!-- EDITOR -->
+
+        <div class="flex-1 overflow-y-auto p-8">
+
+            <div
+                id="editor"
+                contenteditable="true"
+                class="
+                    glass
+                    rounded-3xl
+                    p-10
+                    max-w-5xl
+                    mx-auto
+                    min-h-[700px]
+                    editor-area
+                "
+            ></div>
+
+        </div>
+
+    </div>
+
+    <!-- COMMENTS -->
+
+    <aside
+        class="
+            w-96
+            border-l
+            border-slate-800
+            glass
+            flex
+            flex-col
+        "
+    >
+
+        <div class="p-6 border-b border-slate-800">
+
+            <h2 class="text-2xl font-bold">
+                Комментарии
+            </h2>
+
+        </div>
+
+        <div
+            id="comments-list"
+            class="flex-1 overflow-y-auto p-6 space-y-4"
+        ></div>
+
+        <div class="p-4 border-t border-slate-800">
+
+            <div class="flex gap-3">
+
+                <input
+                    id="comment-input"
+                    type="text"
+                    placeholder="Комментарий..."
+                    class="
+                        flex-1
+                        bg-slate-800
+                        rounded-2xl
+                        px-4
+                        py-3
+                        outline-none
+                    "
+                >
+
+                <button
+                    id="send-comment"
+                    class="
+                        bg-blue-600
+                        hover:bg-blue-700
+                        px-5
+                        rounded-2xl
+                    "
+                >
+                    Отправить
+                </button>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <script src="http://localhost:3000/socket.io/socket.io.js"></script>
+
+    <script src="js/documents.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/collaboration.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

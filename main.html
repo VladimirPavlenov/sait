@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Collaborative Docs</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body class="h-screen flex overflow-hidden">
+
+    <!-- SIDEBAR -->
+
+    <aside class="w-72 glass border-r border-slate-800 flex flex-col">
+
+        <!-- LOGO -->
+
+        <div class="p-6 border-b border-slate-800">
+
+            <h1 class="text-3xl font-bold">
+                Collaborative Docs
+            </h1>
+
+            <p class="text-slate-400 mt-2 text-sm">
+                Совместное редактирование документов
+            </p>
+
+        </div>
+
+        <!-- SEARCH -->
+
+        <div class="p-4">
+
+            <input
+                type="text"
+                placeholder="Поиск..."
+                class="
+                    w-full
+                    bg-slate-800
+                    border
+                    border-slate-700
+                    rounded-2xl
+                    px-4
+                    py-3
+                    outline-none
+                "
+            >
+
+        </div>
+
+        <!-- MENU -->
+
+        <div class="px-4 space-y-2">
+
+            <button
+                id="documents-menu-btn"
+                class="sidebar-btn active"
+            >
+                📄 Документы
+            </button>
+
+            <button
+                id="favorites-menu-btn"
+                class="sidebar-btn"
+            >
+                ⭐ Избранное
+            </button>
+
+            <button class="sidebar-btn">
+                👤 Профиль
+            </button>
+
+            <button class="sidebar-btn">
+                ⚙ Настройки
+            </button>
+
+        </div>
+
+        <!-- RECENT -->
+
+        <div class="flex-1 overflow-y-auto p-4 mt-6">
+
+            <h2 class="text-lg font-bold mb-4">
+                Последние документы
+            </h2>
+
+            <div
+                id="recent-documents"
+                class="space-y-3"
+            ></div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- MAIN -->
+
+    <main class="flex-1 flex flex-col bg-slate-950 overflow-hidden">
+
+        <!-- DOCUMENTS SCREEN -->
+
+        <div
+            id="documents-screen"
+            class="flex-1 overflow-y-auto p-8"
+        >
+
+            <div class="flex items-center justify-between mb-10">
+
+                <div>
+
+                    <h1 class="text-5xl font-bold">
+                        Документы
+                    </h1>
+
+                    <p class="text-slate-400 mt-3">
+                        Все ваши документы
+                    </p>
+
+                </div>
+
+                <button
+                    id="create-document"
+                    class="
+                        bg-blue-600
+                        hover:bg-blue-700
+                        px-6
+                        py-4
+                        rounded-2xl
+                        text-lg
+                        transition
+                    "
+                >
+                    + Новый документ
+                </button>
+
+            </div>
+
+            <div
+                id="documents-grid"
+                class="
+                    grid
+                    grid-cols-1
+                    md:grid-cols-2
+                    xl:grid-cols-3
+                    gap-6
+                "
+            ></div>
+
+        </div>
+
+
+        <!-- FAVORITES SCREEN -->
+
+        <div
+            id="favorites-screen"
+            class="hidden flex-1 overflow-y-auto p-8"
+        >
+
+            <div class="flex items-center justify-between mb-10">
+
+                <div>
+
+                    <h1 class="text-5xl font-bold">
+                        Избранное
+                    </h1>
+
+                    <p class="text-slate-400 mt-3">
+                        Ваши избранные документы
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div
+                id="favorites-grid"
+                class="
+                    grid
+                    grid-cols-1
+                    md:grid-cols-2
+                    xl:grid-cols-3
+                    gap-6
+                "
+            ></div>
+
+        </div>
+
+    </main>
+
+    <script src="http://localhost:3000/socket.io/socket.io.js"></script>
+
+    <script src="js/documents.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/collaboration.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
